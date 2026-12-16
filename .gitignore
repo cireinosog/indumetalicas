@@ -1,0 +1,4 @@
+# Credenciales: solo en el servidor
+App_Data/smtp.php
+error_log
+*.pfx

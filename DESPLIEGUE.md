@@ -1,0 +1,54 @@
+# Publicar el sitio en SmarterASP.NET
+
+Hosting: SmarterASP.NET, plan .NET Advance (Windows, IIS 10, URL Rewrite 2, PHP).
+
+## 1. Qué se sube
+
+Todo el contenido de `indumetalicas-publicar.zip` va a la **raíz del sitio** (la carpeta donde hoy está `index.html`):
+
+| Archivo / carpeta | Para qué |
+|---|---|
+| `*.html`, `404.html` | Páginas del sitio |
+| `assets/` | CSS, JS, fotos optimizadas e íconos |
+| `favicon.ico`, `favicon.svg` | Ícono del navegador |
+| `submit_form.php` + `lib/phpmailer/` | Envío del formulario por SMTP |
+| `App_Data/smtp.example.php` | Plantilla de la configuración de correo |
+| `web.config` | HTTPS, caché, tipos de archivo, página 404, bloqueo de carpetas privadas |
+
+## 2. Configurar el correo del formulario (obligatorio)
+
+SmarterASP **exige autenticación SMTP**: la función `mail()` de PHP no entrega correos allí.
+Por eso el formulario usa PHPMailer.
+
+1. En el panel de SmarterASP: **Email** → buzón `comercial@indumetalicascol.com` → datos del servidor de correo (host SMTP y puertos).
+2. En el servidor, copia `App_Data/smtp.example.php` como `App_Data/smtp.php` y llena: `host`, `port`, `secure`, `password`.
+   - Puertos que documenta SmarterASP: 25 u 8889 (sin cifrado), 465 (`'ssl'`) o 587 (`'tls'`).
+   - El usuario y el remitente deben ser el mismo correo.
+3. **No subas `smtp.php` a GitHub** (ya está en `.gitignore`). La carpeta `App_Data` queda bloqueada al público por `web.config`.
+
+Si el buzón `comercial@` no está alojado en SmarterASP (por ejemplo, Google Workspace), usa los datos SMTP de ese proveedor.
+
+## 3. PHP
+
+En el panel, confirma que el sitio tiene PHP activo (versión 8.x recomendada; PHPMailer 6.10 funciona desde PHP 5.5).
+
+## 4. SSL
+
+`web.config` redirige todo a `https://`. El certificado SSL debe estar activo en el panel **antes** de subir el `web.config`; si no, el sitio no abrirá.
+
+## 5. Limpiar el servidor
+
+Borra del servidor (no se usan y algunos son un riesgo):
+
+- `default.asp` (página temporal del hosting)
+- `*.pfx` (certificados: además deben retirarse de GitHub y reemplazarse)
+- `error_log`, `web.config.bkup240220250440`
+- `assets/css/style.css`, `responsive.css`, `owl.css`, `owl-theme.css`, `font.css`
+- `assets/js/jQuery.js`, `owl.js`, `custom.js`, `banner-carousel.js`, carpeta `assets/font/`
+
+## 6. Probar
+
+1. Abre el sitio y una ficha de producto; revisa el ícono en la pestaña.
+2. Envía el formulario: debe volver a la misma página con el mensaje “Gracias…” y llegar el correo a `comercial@`.
+3. Si sale “No pudimos enviar…”, revisa `host`, `port`, `secure` y la contraseña en `App_Data/smtp.php`.
+4. Abre una URL que no exista (`/prueba`) para ver la página 404.
