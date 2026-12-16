@@ -32,7 +32,9 @@ El buzón `comercial@` está en SmarterASP. Según el DNS del dominio (consultad
 - MX → `igw16.site4now.net` (solo recibe correo)
 - SPF `v=spf1 a mx include:_spf.site4now.net -all`: autoriza enviar desde los servidores de SmarterASP, así que los correos del formulario no deberían caer en spam.
 
-Empieza con puerto `8889` y `secure` vacío. Si no conecta, prueba `25`; para cifrado, `465` con `'ssl'`. Solo falta poner la contraseña del buzón.
+El panel de SmarterASP indica **puerto 587** (ya está en la plantilla con `secure => 'tls'`, conexión cifrada). Solo falta poner la contraseña del buzón.
+
+Si el envío falla, prueba en este orden: `8889` con `secure` vacío, luego `25` con `secure` vacío.
 
 ## 3. PHP
 
@@ -56,5 +58,5 @@ Borra del servidor (no se usan y algunos son un riesgo):
 
 1. Abre el sitio y una ficha de producto; revisa el ícono en la pestaña.
 2. Envía el formulario: debe volver a la misma página con el mensaje “Gracias…” y llegar el correo a `comercial@`.
-3. Si sale “No pudimos enviar…”, revisa `host`, `port`, `secure` y la contraseña en `App_Data/smtp.php`.
+3. Si sale “No pudimos enviar…”, revisa la contraseña y luego los puertos alternativos de la sección 2.
 4. Abre una URL que no exista (`/prueba`) para ver la página 404.

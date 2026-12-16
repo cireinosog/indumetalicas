@@ -9,8 +9,8 @@
 
 return [
     'host'     => 'mail5016.site4now.net',          // = mail.indumetalicascol.com (servidor de SmarterASP)
-    'port'     => 8889,                             // 25 u 8889 sin cifrado; 465 (SSL) o 587 (TLS) cifrado
-    'secure'   => '',                               // '' , 'tls' (587) o 'ssl' (465)
+    'port'     => 587,                              // puerto que indica el panel de SmarterASP
+    'secure'   => 'tls',                            // 587 = STARTTLS (cifrado)
     'username' => 'comercial@indumetalicascol.com',
     'password' => 'CONTRASEÑA-DEL-BUZÓN',
     'from'     => 'comercial@indumetalicascol.com',
