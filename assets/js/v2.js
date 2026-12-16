@@ -23,7 +23,7 @@
   /* ---------- Índice del catálogo ---------- */
   const cards = $$('.card');
   const idx = $('#cardIndex');
-  cards.forEach((c, i) => {
+  if (idx) cards.forEach((c, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
@@ -31,7 +31,31 @@
     b.dataset.i = i;
     li.appendChild(b); idx.appendChild(li);
   });
-  $('#cardTotal').textContent = String(cards.length).padStart(2, '0');
+  if ($('#cardTotal')) $('#cardTotal').textContent = String(cards.length).padStart(2, '0');
+
+  /* ---------- Aviso del formulario (?enviado=1 / ?error=1) ---------- */
+  const q = new URLSearchParams(location.search);
+  if (q.has('enviado') || q.has('error')) {
+    const note = $('.form__notice');
+    if (note) {
+      note.hidden = false;
+      note.textContent = q.has('enviado') ? 'Gracias. Recibimos tu solicitud y te contactaremos pronto.' : 'No pudimos enviar el formulario. Escríbenos por WhatsApp o inténtalo de nuevo.';
+      if (q.has('error')) note.classList.add('is-error');
+    }
+  }
+
+  /* ---------- Galería de la ficha de producto ---------- */
+  const pdMain = $('#pdMain');
+  $$('.pd__thumb').forEach(t => t.addEventListener('click', () => {
+    if (t.classList.contains('is-active')) return;
+    $$('.pd__thumb').forEach(o => o.classList.toggle('is-active', o === t));
+    const swap = () => { pdMain.src = t.dataset.src; pdMain.width = +t.dataset.w; pdMain.height = +t.dataset.h; };
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.timeline()
+        .to(pdMain, { opacity: 0, y: -14, scale: .97, duration: .22, ease: 'power2.in', onComplete: swap })
+        .fromTo(pdMain, { y: 18, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'expo.out' });
+    } else swap();
+  }));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasLibs = window.gsap && window.ScrollTrigger;
@@ -64,7 +88,7 @@
     if (id.length < 2 || !$(id)) return;
     e.preventDefault();
     if (!menu.hidden) setMenu(false);
-    scrollTo(id === '#inicio' ? 0 : id);
+    scrollTo(id === '#inicio' || id === '#top' ? 0 : id);
   }));
   // En móvil la barra de direcciones cambia el alto: no recalcular por eso.
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -82,6 +106,7 @@
     return $$('.ch', el);
   };
 
+  if ($('.hero__title')) {
   /* ================= 1. PORTADA ================= */
   const heroChars = splitChars($('.hero__title'));
   const heroMedia = $('.hero__media');
@@ -146,6 +171,9 @@
   gsap.from(heroMedia, { opacity: 0, duration: 1.2, ease: 'power2.out', delay: 0.35 });
   gsap.from('.hero__meta--top', { opacity: 0, y: -10, duration: .8, delay: .6 });
 
+  }
+
+  if (cards.length) {
   /* ================= 2. CATÁLOGO: tarjetas apiladas en 3D ================= */
   const n = cards.length;
   const now = $('#cardNow');
@@ -238,6 +266,8 @@
     return () => idx.removeEventListener('click', onIdx);
   });
 
+  }
+
   /* ================= 3. Entradas de sección ================= */
   $$('[data-split-words]').forEach(el => {
     if (el.closest('.catalog')) { splitWords(el); return; }
@@ -281,6 +311,74 @@
       scrollTrigger: { trigger: img.closest('section, figure, .frame') || img, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
+
+
+  /* ================= Páginas internas ================= */
+  // Título que se arma letra por letra (palabras completas, nunca cortadas)
+  const splitTitle = (el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map(w => `<span class="ch-word" aria-hidden="true">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+    return $$('.ch', el);
+  };
+  $$('[data-split-title]').forEach(el => {
+    const chars = splitTitle(el);
+    gsap.from(chars, { yPercent: 120, opacity: 0, rotation: () => gsap.utils.random(-12, 12), duration: 1.1, ease: 'expo.out', stagger: 0.022, delay: 0.15 });
+    // Al bajar, las letras se separan con velocidades distintas
+    const head = el.closest('.phead');
+    if (head) {
+      // solo x/y: la entrada usa yPercent/rotation/opacity, así no se pisan
+      gsap.to(chars, {
+        y: (i) => -(20 + ((i * 37) % 11) * 9),
+        x: (i) => ((i * 53) % 7 - 3) * 4,
+        ease: 'none',
+        scrollTrigger: { trigger: head, start: 'top top', end: 'bottom 40%', scrub: 0.6 },
+      });
+      gsap.to(el, { opacity: 0.2, ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom 40%', scrub: true } });
+    }
+  });
+  gsap.from('.phead .crumbs, .phead .label, .phead__lead, .pd__info .crumbs, .pd__info .label', { y: 20, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .25 });
+
+  // Foto de cabecera que crece hasta el borde
+  $$('[data-grow]').forEach(fig => {
+    gsap.fromTo(fig, { '--gi': innerWidth > 960 ? '6%' : '0%' }, {
+      '--gi': '0%', ease: 'none',
+      scrollTrigger: { trigger: fig, start: 'top 85%', end: 'top 15%', scrub: 0.5 },
+    });
+    gsap.from($('img', fig), { scale: 1.25, duration: 1.8, ease: 'expo.out', delay: .2 });
+  });
+
+  // Tarjetas de producto: entran inclinadas en 3D, una tras otra
+  ScrollTrigger.batch('.pcard', {
+    start: 'top 92%',
+    once: true,
+    onEnter: (els) => gsap.fromTo(els, { y: 80, rotationX: -28, rotationY: (i) => (i % 2 ? 8 : -8), opacity: 0, transformOrigin: '50% 100%' },
+      { y: 0, rotationX: 0, rotationY: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.09, overwrite: true }),
+  });
+  // y siguen el cursor con una leve inclinación
+  if (!isTouch) $$('[data-tilt]').forEach(card => {
+    const rx = gsap.quickTo(card, 'rotationX', { duration: .6, ease: 'power3' });
+    const ry = gsap.quickTo(card, 'rotationY', { duration: .6, ease: 'power3' });
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - .5) * 10);
+      rx(-((e.clientY - r.top) / r.height - .5) * 8);
+    });
+    card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
+
+  // Galerías: cada foto con un parallax suave dentro de su marco
+  $$('.gal__frame img').forEach(img => {
+    gsap.fromTo(img, { yPercent: -4, scale: 1.1 }, {
+      yPercent: 4, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+
+  // Ficha: la foto principal se mueve más lento que el texto
+  if (pdMain && innerWidth > 960) {
+    gsap.to('.pd__main', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.pd', start: 'top top', end: 'bottom top', scrub: true } });
+  }
 
   /* ================= 5. WhatsApp magnético ================= */
   const wa = $('#wa');
