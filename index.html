@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+ 
+    <link rel="stylesheet" href="./assets/css/font.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="stylesheet" href="./assets/css/owl.css">
+</head>
+<body>
+    
+    <!-- Header Section -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="index.html" class="brand"><img src="./assets/images/logo.svg" alt=""></a>
+            <div class="burger" id="burger">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </div>
+            <div class="menu" id="menu">
+                <ul class="menu-inner">
+                    <li class="menu-item"><a href="nosotros.html" class="menu-link">NOSOTROS</a></li>
+                    <li class="menu-item"><a href="productos.html" class="menu-link">PRODUCTOS</a></li>
+                    <li class="menu-item"><a href="#contact" class="menu-link">CONTÁCTANOS</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Section
+    <section class="hero-banner">
+        <div class="container">
+            <div class="banner-content">
+                <div class="content">
+                    <h1>ARTÍCULOS HOSPITALARIOS Y FUNERARIOS</h1>
+					<h2>FABRICAMOS ARTÍCULOS HOSPITALARIOS Y FUNERARIOS</h2>
+                    <p>Transformando el metal en soluciones innovadoras</p>
+                </div>
+            </div>
+        </div>
+    </section> -->
+	
+	<div class="banner-carousel">
+		<div class="carousel-inner">
+			<!-- Imágenes del carrusel -->
+			<div class="carousel-item active">
+				<img src="./assets/images/banner.jpg" alt="Descripción imagen 1">
+			</div>
+			<div class="carousel-item">
+				<img src="./assets/images/banner4.jpg" alt="Descripción imagen 2">
+			</div>
+			
+			<!-- Controles del carrusel -->
+			<button class="carousel-control prev" onclick="moveSlide(-1)">&#10094;</button>
+			<button class="carousel-control next" onclick="moveSlide(1)">&#10095;</button>
+			
+			<!-- Indicadores -->
+			<div class="carousel-indicators">
+				<span class="indicator active" onclick="goToSlide(0)"></span>
+				<span class="indicator" onclick="goToSlide(1)"></span>
+			</div>
+		</div>
+	</div>
+
+    <!-- About Section -->
+    <section class="about-section before-elem position-relative">
+        <div class="container" id="somos">
+            <div class="row align-center">
+                <div class="column col1">
+                    <img src="./assets/images/about_logo.svg" alt="">
+                </div>
+                <div class="column col2">
+                    <h2 class="section_heading">SOBRE NOSOTROS</h2>
+					<p class="mb"><strong>Indumetálicas</strong> somos una empresa Colombiana líder en la fabricación de artículos metálicos especializados para el sector hospitalario y funerario. Con más de 12 años en el mercado, nos hemos dedicado a desarrollar productos innovadores y de alta calidad que se adaptan a las necesidades específicas de nuestros clientes, asegurando soluciones duraderas y de confianza.</p>
+                    <!--<p><strong>Indumetálicas</strong> somos una empresa Colombiana, líder en la fabricación de productos metálicos especializados para el sector hospitalario y funerario. Con más de 12 años en el mercado.</p> -->
+                    <div class="theme_btn"><a href="nosotros.html">CONOCE MÁS</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- products section -->
+    <section class="products-section section-border after-elem position-relative">
+        <div class="container" id="productos">
+            <h2 class="section_heading text-center">NUESTROS PRODUCTOS</h2>
+
+            <div class="product-slider">
+                <div id="product-carousel" class="owl-carousel">
+                    <div class="item">
+                        <a href="sillapleg.html"><img src="./assets/images/silla_plegable_acero.png" alt=""></a>
+                        <a href="sillapleg.html"><h4>SILLA PLEGABLE ACERO</h4></a>
+                    </div>
+                    <div class="item">
+                        <a href="sillaplegest.html"><img src="./assets/images/silla_plegable_electroestatica.png" alt=""></a>
+                        <a href="sillaplegest.html"><h4>SILLA PLEGABLE ELECTROSTÁTICA</h4></a>
+                    </div>
+                    <div class="item">
+                        <a href="camillafunebre.html"><img src="./assets/images/camilla_plegable.png" alt=""></a>
+                        <a href="camillafunebre.html"><h4>CAMILLA PLEGABLE</h4></a>
+                    </div>
+                    <div class="item">
+                        <a href="camillahospitalaria.html"><img src="./assets/images/camillahospitalaria.png" alt=""></a>
+                        <a href="camillahospitalaria.html"><h4>CAMILLA HOSPITALARIA</h4></a>
+                    </div>
+					<div class="item">
+                        <a href="carroprotocolo.html"><img src="./assets/images/carro_protocolo.png" alt=""></a>
+                        <a href="carroprotocolo.html"><h4>CARRO PROTOCOLO PLEGABLE</h4></a>
+                    </div>
+					<div class="item">
+                        <a href="sillaexteriores.html"><img src="./assets/images/silla_exteriores.png" alt=""></a>
+                        <a href="sillaexteriores.html"><h4>SILLA EXTERIORES</h4></a>
+                    </div>					
+                </div>
+            </div>
+
+            <div class="theme_btn text-center"><a href="productos.html">VER TODOS LOS PRODUCTOS</a></div>
+        </div>
+    </section>
+
+    <!-- products section -->
+    <section class="sectors-section section-border after-elem position-relative" id="sectores">
+        <h2 class="section_heading text-center">SECTORES QUE ATENDEMOS</h2>
+        <div class="serve_sector">
+            <div class="sector funrl">
+                <div class="content">
+                    <h1>FUNERARIAS</h1>
+                    <div class="theme_btn"><a href="productos.html">VER PRODUCTOS</a></div>
+                </div>
+            </div>
+            <div class="sector amblnc">
+                <div class="content">
+                    <h1>HOSPITALARIOS</h1>
+                    <div class="theme_btn"><a href="productos.html">VER PRODUCTOS</a></div>
+                </div>
+            </div>
+            <div class="sector funrm">
+                <div class="content">
+                    <h1>FUNEBRES MASCOTAS</h1>
+                    <div class="theme_btn"><a href="productos.html">VER PRODUCTOS</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- client section -->
+    <section class="client-section section-border after-elem position-relative">
+        <div class="container" id="clientes">
+            <h2 class="section_heading text-center">NUESTROS CLIENTES</h2>
+            <div class="clients">
+                <div class="client">
+                    <img src="./assets/images/client.svg" alt="">
+                </div>
+                <div class="client">
+                    <img src="./assets/images/client1.svg" alt="">
+                </div>
+                <div class="client">
+                    <img src="./assets/images/client2.svg" alt="">
+                </div>
+                <div class="client">
+                    <img src="./assets/images/client3.svg" alt="">
+                </div>
+                <div class="client">
+                    <img src="./assets/images/client4.svg" alt="">
+                </div>
+                <div class="client">
+                    <img src="./assets/images/client5.svg" alt="">
+                </div>
+                <div class="client">
+                    <img src="./assets/images/client6.svg" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- contact section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section_heading">CONTÁCTANOS</h2>
+            <form action="submit_form.php" method="post" onsubmit="return showAlert();">
+                <input type="text" id="Nombre" name="first_name" placeholder="Nombre" required>
+                <input type="text" id="Apellido" name="last_name" placeholder="Apellido" required>
+                <input type="text" id="Empresa" name="company" placeholder="Empresa" required>
+                <input type="text" id="Teléfono" name="phone" placeholder="Teléfono" required>
+                <textarea name="message" id="Mensaje" placeholder="Mensaje"></textarea>
+                <input type="submit" class="submit" value="ENVIAR">
+            </form> 
+        </div>
+    </section>
+
+    <!-- footer section -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="column">
+                    <img src="./assets/images/f_logo.svg" alt="">
+                    <h3>PROYECTOS METALÚRGICOS</h3>
+                    <p>Transformando el acero en soluciones innovadoras</p>
+                    <div class="social">
+                        <a href="#"><img src="./assets/images/face.svg" alt=""></a>
+                        <a href="#"><img src="./assets/images/twit.svg" alt=""></a>
+                        <a href="#"><img src="./assets/images/insta.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class="column">
+                    <h4>INDUMETALICAS</h4>
+                    <ul>
+                        <li><a href="index.html#somos">Quiénes somos</a></li>
+                        <li><a href="index.html#productos">Nuestros Productos</a></li>
+                        <li><a href="index.html#sectores">Sectores</a></li>
+                        <li><a href="index.html#clientes">Nuestros Clientes</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>NOSOTROS</h4>
+                    <ul>
+                        <li><a href="nosotros.html#mision">Misión</a></li>
+                        <li><a href="nosotros.html#vision">Visión</a></li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4>PRODUCTOS</h4>
+                    <ul>
+                        <li><a href="productos.html#funebres">Funerarios</a></li>
+                        <li><a href="productos.html#mascotas">Funebres Masotas</a></li>
+                        <li><a href="productos.html#salud">Sector Salud</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="./assets/js/jQuery.js"></script>
+    <script src="./assets/js/owl.js"></script>
+    <script src="./assets/js/custom.js"></script>
+	<script src="./assets/js/banner-carousel.js"></script>
+</body>
+</html>

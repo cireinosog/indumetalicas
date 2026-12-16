@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+PRODID:Calendar
+VERSION:2.0
+METHOD:PUBLISH
+BEGIN:VEVENT
+DTSTART:20261006T220000Z
+DTEND:20261006T233000Z
+UID: 49f53113-2c74-450c-b5ac-a84365de87f8
+CREATED:20260930T144600Z
+DESCRIPTION:En esta sesión, exploraremos lo que la inteligencia artificial no puede aprender por ti y por qué esto importa más que nunca. Hablaremos sobre cómo evitar la «pereza cognitiva» en la era de la IA, desarrollar la metacognición para tomar mejores decisiones y comprender los principios de una IA responsable. Al finalizar, sabrás cómo utilizar la IA a tu favor de manera ética e intencional, tanto para tu desarrollo personal como para generar un impacto positivo en la sociedad.\n\nSpeaker: laura santana, Laura Alvarez Modernel, Daniel Sánchez Tello.\n\n🕓 Horario:\n16:00 PM México\n17:00 PM Colombia\n19:00 PM Argentina\nAWS Entrena LATAM es una iniciativa de capacitación en la nube de Amazon Web Services, creada para prepararte en las habilidades más demandadas por el mercado.\n\nParticipa en nuestros eventos, explora las rutas de aprendizaje y acelera tu camino en la nube.\n\nhttps://awsentrena.ontidwit.com/#/content-items?id=913247d2-2256-4561-828f-6023b338d68c
+LAST-MODIFIED: 20260930T144600Z
+STATUS:CONFIRMED
+SUMMARY:Lo que la IA no puede aprender por ti: Skills humanas para la era agéntica
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
