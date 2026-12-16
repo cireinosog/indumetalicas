@@ -60,3 +60,11 @@ Borra del servidor (no se usan y algunos son un riesgo):
 2. Envía el formulario: debe volver a la misma página con el mensaje “Gracias…” y llegar el correo a `comercial@`.
 3. Si sale “No pudimos enviar…”, revisa la contraseña y luego los puertos alternativos de la sección 2.
 4. Abre una URL que no exista (`/prueba`) para ver la página 404.
+
+## Si aparece "500 - Internal server error"
+
+En IIS ese error casi siempre significa que el `web.config` tiene una entrada que el servidor ya define (entrada duplicada).
+
+1. Renombra `web.config` a `web.config.off` y recarga. Si el sitio abre, el problema está en `web.config`.
+2. No configures el documento predeterminado en el panel: ya lo define `web.config`. Si el panel lo escribe en el archivo, queda duplicado y da 500.
+3. El subdominio de pruebas (`pruebas.indumetalicascol.co`) no tiene SSL; `web.config` solo fuerza `https` en `indumetalicascol.com` y `indumetalicascol.com.co` (con o sin `www`).
