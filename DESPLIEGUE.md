@@ -26,7 +26,13 @@ Por eso el formulario usa PHPMailer.
    - El usuario y el remitente deben ser el mismo correo.
 3. **No subas `smtp.php` a GitHub** (ya está en `.gitignore`). La carpeta `App_Data` queda bloqueada al público por `web.config`.
 
-Si el buzón `comercial@` no está alojado en SmarterASP (por ejemplo, Google Workspace), usa los datos SMTP de ese proveedor.
+El buzón `comercial@` está en SmarterASP. Según el DNS del dominio (consultado el 16/12/2026):
+
+- `mail.indumetalicascol.com` → `mail5016.site4now.net` (servidor SMTP; ya está en la plantilla)
+- MX → `igw16.site4now.net` (solo recibe correo)
+- SPF `v=spf1 a mx include:_spf.site4now.net -all`: autoriza enviar desde los servidores de SmarterASP, así que los correos del formulario no deberían caer en spam.
+
+Empieza con puerto `8889` y `secure` vacío. Si no conecta, prueba `25`; para cifrado, `465` con `'ssl'`. Solo falta poner la contraseña del buzón.
 
 ## 3. PHP
 

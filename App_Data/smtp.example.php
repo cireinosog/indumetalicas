@@ -8,7 +8,7 @@
    y el remitente (from) debe ser ese mismo correo. */
 
 return [
-    'host'     => 'mailXXXX.site4now.net',          // servidor SMTP que muestra el panel
+    'host'     => 'mail5016.site4now.net',          // = mail.indumetalicascol.com (servidor de SmarterASP)
     'port'     => 8889,                             // 25 u 8889 sin cifrado; 465 (SSL) o 587 (TLS) cifrado
     'secure'   => '',                               // '' , 'tls' (587) o 'ssl' (465)
     'username' => 'comercial@indumetalicascol.com',
